@@ -72,6 +72,10 @@ class DynamicArray:
             `k += self._n` before checking bounds (e.g., `arr[-1]` is the last item).
         """
         # TODO (Commit 3, then extend in Commit 4 for negative indices)
+        #commit 4
+        if k < 0:
+            k = k + self._n
+        #commit 3
         if not 0 <= k < self._n:
             raise IndexError("invalid index")
         else:
@@ -123,6 +127,14 @@ class DynamicArray:
         Target Time Complexity: O(n - k + 1)*
         """
         # TODO (Commit 4)
+        if not 0 <= k <= self._n:
+            raise IndexError("invalid index")
+        if self._n == self._capacity:
+            self._resize(2 * self._capacity)
+        for j in range (self._n, k, -1):
+            self._A[j] = self._A[j-1]
+        self._A[k] = value
+        self._n = self._n + 1
         pass
 
     def pop(self) -> Any:
@@ -140,6 +152,16 @@ class DynamicArray:
         Target Time Complexity: O(1)* amortized
         """
         # TODO (Commit 4)
+        if self._n == 0:
+            raise IndexError("pop from empty DynamicArray")
+        value = self._A[self._n  - 1]
+        self._A[self._n - 1] = None
+        self._n = self._n - 1
+        if 0 < self._n < self._capacity // 4 and self._capacity > 1:
+            self._resize(self._capacity // 2)
+
+        return value
+            
         pass
 
 
